@@ -80,7 +80,19 @@
     <p>Website designed by PROMXY BUSINESS WEB DESIGN.</p>
     <p>© 2026 MCMACDON RESTAURANT</p>
   </footer>
-
+<div id="foodModal" class="food-modal" hidden>
+  <div class="food-modal-content">
+    <button id="closeFoodModal" type="button">✕</button>
+    <img id="modalFoodImage" src="" alt="Food image">
+    <h2 id="modalFoodName"></h2>
+    <p id="modalFoodDescription"></p>
+    <h3 id="modalFoodPrice"></h3>
+    <p id="modalFoodStatus"></p>
+    <a id="modalOrderButton" href="#" target="_blank">
+      Order on WhatsApp
+    </a>
+  </div>
+</div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
