@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCMACDON | Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">MCMACDON<span>.</span></a>
+    <a href="index.html">View Website</a>
+  </header>
+
+  <main class="admin-container">
+
+    <section id="loginSection" class="admin-panel">
+      <p class="eyebrow">RESTAURANT MANAGEMENT</p>
+      <h1>Admin Login</h1>
+      <p>Sign in to manage your restaurant menu.</p>
+
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email"
+          value="mcmacdon52@gmail.com" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+          placeholder="Enter your password" required>
+
+        <button type="submit" class="primary-button">
+          Sign In
+        </button>
+        <p id="loginMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section id="dashboardSection" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">MCMACDON RESTAURANT</p>
+          <h1>Food Management</h1>
+          <p>Add and manage your restaurant dishes.</p>
+        </div>
+        <button id="logoutButton" type="button">
+          Log Out
+        </button>
+      </div>
+
+      <section class="admin-panel">
+        <h2 id="formHeading">Add New Food</h2>
+
+        <form id="foodForm">
+          <label for="foodName">Food name</label>
+          <input id="foodName" required maxlength="100">
+
+          <label for="foodPrice">Price in Thai baht (THB)</label>
+          <input id="foodPrice" type="number"
+            min="0" step="0.01" required>
+
+          <label for="foodCategory">Category</label>
+          <input id="foodCategory"
+            placeholder="Example: Main dishes">
+
+          <label for="foodDescription">Description</label>
+          <textarea id="foodDescription"
+            required maxlength="1000"></textarea>
+
+          <label for="foodImage">Food picture</label>
+          <input id="foodImage" type="file"
+            accept="image/jpeg,image/png,image/webp">
+
+          <p id="imageHelp">
+            Choose a food picture from your phone.
+          </p>
+
+          <img id="imagePreview"
+            alt="Food preview" hidden>
+
+          <button type="submit" class="primary-button">
+            Save Food
+          </button>
+
+          <button id="cancelEdit" type="button" hidden>
+            Cancel Editing
+          </button>
+
+          <p id="foodMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="admin-panel">
+        <h2>Current Menu</h2>
+        <div id="adminFoodList">
+          Loading food...
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>
