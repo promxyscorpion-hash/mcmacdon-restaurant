@@ -340,7 +340,6 @@ if (resetPasswordForm) {
     loginSection.hidden = false;
   });
 }
-let recoveryMode = false;
 
 supabase.auth.onAuthStateChange((event, session) => {
   if (event === "PASSWORD_RECOVERY") {
