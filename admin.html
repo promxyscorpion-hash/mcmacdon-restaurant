@@ -37,7 +37,23 @@
         <p id="loginMessage" role="status"></p>
       </form>
     </section>
+<section id="resetPasswordSection" class="admin-panel" hidden>
+  <h2>Create a New Password</h2>
+  <p>Enter a new password for the restaurant admin account.</p>
 
+  <form id="resetPasswordForm">
+    <label for="newPassword">New password</label>
+    <input
+      id="newPassword"
+      type="password"
+      minlength="8"
+      required
+    >
+
+    <button type="submit">Update Password</button>
+    <p id="resetMessage" role="status"></p>
+  </form>
+</section>
     <section id="dashboardSection" hidden>
       <div class="dashboard-heading">
         <div>
