@@ -3,7 +3,15 @@ const SUPABASE_KEY = "sb_publishable_NVvAtGpNdm4GPCfG-scIAA_PrkgzTBD";
 
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_KEY,
+  {
+    auth: {
+      flowType: "implicit",
+      detectSessionInUrl: true,
+      persistSession: true,
+      autoRefreshToken: true
+    }
+  }
 );
 
 const loginSection = document.getElementById("loginSection");
