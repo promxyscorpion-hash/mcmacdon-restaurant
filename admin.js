@@ -27,9 +27,19 @@ function message(id, text) {
   document.getElementById(id).textContent = text;
 }
 
+
+let recoveryMode = false;
+
 async function checkLogin() {
-  const { data } = await supabase.auth.getSession();
-if (recoveryMode) return;
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error) {
+    message("loginMessage", error.message);
+    return;
+  }
+
+  if (recoveryMode) return;
+
   if (data.session) {
     loginSection.hidden = true;
     dashboardSection.hidden = false;
@@ -65,6 +75,15 @@ loginForm.addEventListener("submit", async event => {
 document.getElementById("logoutButton").addEventListener("click", async () => {
   await supabase.auth.signOut();
   await checkLogin();
+});
+
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    recoveryMode = true;
+    loginSection.hidden = true;
+    dashboardSection.hidden = true;
+    document.getElementById("resetPasswordSection").hidden = false;
+  }
 });
 
 function publicImage(path) {
