@@ -58,7 +58,8 @@ loginForm.addEventListener("submit", async event => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  const { error } = await supabase.auth.signInWithPassword({
+  message("loginMessage", "Checking login details...");
+const { error } = await supabase.auth.signInWithPassword({
     email,
     password
   });
