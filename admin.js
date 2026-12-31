@@ -71,7 +71,31 @@ loginForm.addEventListener("submit", async event => {
   loginForm.reset();
   await checkLogin();
 });
+const forgotPasswordLink = document.getElementById("forgotPasswordLink");
 
+forgotPasswordLink.addEventListener("click", async event => {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    message("loginMessage", "Enter your email address first.");
+    return;
+  }
+
+  message("loginMessage", "Sending password reset email...");
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://mcmacdon-restaurant.netlify.app/admin.html"
+  });
+
+  if (error) {
+    message("loginMessage", error.message);
+    return;
+  }
+
+  message("loginMessage", "Password reset email sent. Check your inbox.");
+});
 document.getElementById("logoutButton").addEventListener("click", async () => {
   await supabase.auth.signOut();
   await checkLogin();
