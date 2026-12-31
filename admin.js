@@ -286,5 +286,31 @@ document.getElementById("foodImage").addEventListener("change", event => {
     preview.hidden = false;
   }
 });
+const resetPasswordForm = document.getElementById("resetPasswordForm");
 
+if (resetPasswordForm) {
+  resetPasswordForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const newPassword = document.getElementById("newPassword").value;
+
+    const { error } = await supabase.auth.updateUser({
+      password: newPassword
+    });
+
+    const resetMessage = document.getElementById("resetMessage");
+
+    if (error) {
+      resetMessage.textContent = error.message;
+      return;
+    }
+
+    resetMessage.textContent = "Password updated successfully. Please sign in.";
+
+    await supabase.auth.signOut();
+
+    document.getElementById("resetPasswordSection").hidden = true;
+    loginSection.hidden = false;
+  });
+}
 checkLogin();
