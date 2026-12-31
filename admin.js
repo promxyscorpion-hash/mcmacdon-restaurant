@@ -21,7 +21,7 @@ function message(id, text) {
 
 async function checkLogin() {
   const { data } = await supabase.auth.getSession();
-
+if (recoveryMode) return;
   if (data.session) {
     loginSection.hidden = true;
     dashboardSection.hidden = false;
@@ -313,4 +313,15 @@ if (resetPasswordForm) {
     loginSection.hidden = false;
   });
 }
+let recoveryMode = false;
+
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    recoveryMode = true;
+
+    document.getElementById("loginSection").hidden = true;
+    document.getElementById("dashboardSection").hidden = true;
+    document.getElementById("resetPasswordSection").hidden = false;
+  }
+});
 checkLogin();
